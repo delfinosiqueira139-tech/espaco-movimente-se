@@ -1,8 +1,8 @@
 /* Service worker: guarda os arquivos do sistema para abrir sem internet.
  * Responde do cache e atualiza em segundo plano (a versão nova vale a partir da próxima abertura). */
-var CACHE = "zb-espaco-movimente-se-qfus28";
+var CACHE = "zb-espaco-movimente-se-whatsapp1";
 var PREFIXO = CACHE.replace(/-[^-]*$/, "-"); // só apaga caches deste sistema (vários sistemas podem dividir o mesmo site)
-var ARQUIVOS = ["./", "index.html", "app.js", "app.css", "config.js", "manifest.webmanifest", "icone-192.png", "icone-512.png", "favicon.png"];
+var ARQUIVOS = ["./", "index.html", "app.js", "app.css", "config.js", "whatsapp.js", "manifest.webmanifest", "icone-192.png", "icone-512.png", "favicon.png"];
 self.addEventListener("install", function (ev) {
   ev.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ARQUIVOS); }).then(function () { return self.skipWaiting(); }));
 });
